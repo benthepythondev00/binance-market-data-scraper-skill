@@ -1,0 +1,33 @@
+# Binance Spot Tickers Agent Skill
+
+> Portable SKILL.md skill for fetching current Binance spot 24-hour ticker metrics through the Binance Market Data Scraper - Spot Ticker Metrics Apify Actor, with a standard-library CLI, local quote, percent change and quote volume filters, sorting and exact cost caps.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/binance-market-data-scraper-skill --skill binance-spot-tickers -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/binance-market-data-scraper-skill/main/skills/binance-spot-tickers/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/binance-market-data-scraper
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/binance-market-data-scraper
+
+## What it does
+
+- Scope: Binance spot 24-hour ticker metrics from `https://data-api.binance.vision/api/v3/ticker/24hr`, 3,776 symbols on 2026-12-16 (801 USDT, 488 BTC, 340 USDC, 229 ETH, 197 FDUSD, 1,721 other)
+- Actor inputs: `symbol` (exact spot symbol, default `BTCUSDT`; empty returns the full feed) and `maxResults` (1-1000, store default 3)
+- Returns one JSON row per symbol: `symbol`, `last_price`, `price_change`, `price_change_percent`, `weighted_average_price`, `open_price`, `high_price`, `low_price`, `bid_price`, `ask_price`, `base_volume`, `quote_volume`, `trade_count`, `close_time`, `source`, `scraped_at`
+- Prices, changes, volumes and `price_change_percent` are strings; `trade_count` and `close_time` are integers (`close_time` is epoch milliseconds); `price_change_percent` is a percentage (`-4.156` means -4.156%)
+- Local CLI filters: `--quote`, `--min-change`, `--max-change` (percent), `--min-volume` (quote currency), `--sort`, `--desc`, `--top`
+- Bundled CLI: `skills/binance-spot-tickers/scripts/query_tickers.py` (standard library only, dry run supported)
+- Pricing: $0.002 per returned result plus $0.00005 Actor Start on the Apify Free plan (lower on paid plans); an exact symbol costs about $0.00205; 1,000 full-feed rows cost about $2.00005; cap each run with `maxTotalChargeUsd`
+- Quirks: invalid symbols fail the run with no row; the full feed starts with low-volume pairs like `ETHBTC`; one run caps at 1,000 of 3,776 symbols
+
+## Reference
+
+- Actor inputs: https://raw.githubusercontent.com/benthepythondev00/binance-market-data-scraper-skill/main/skills/binance-spot-tickers/references/actor-inputs.md
+- Output fields: https://raw.githubusercontent.com/benthepythondev00/binance-market-data-scraper-skill/main/skills/binance-spot-tickers/references/output-fields.md
+- Binance spot market universe: https://raw.githubusercontent.com/benthepythondev00/binance-market-data-scraper-skill/main/skills/binance-spot-tickers/references/market-universe.md
+- Real sample rows: https://raw.githubusercontent.com/benthepythondev00/binance-market-data-scraper-skill/main/skills/binance-spot-tickers/examples/real-sample-output.json
+- Repository: https://github.com/benthepythondev00/binance-market-data-scraper-skill
+
+## Attribution
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev

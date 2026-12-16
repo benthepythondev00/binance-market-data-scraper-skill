@@ -1,0 +1,32 @@
+{
+  "actor": "benthepythondev/binance-market-data-scraper",
+  "actor_id": "entg8mQZgnaEZJhrK",
+  "name": "binance-market-data-scraper",
+  "title": "Binance Market Data Scraper - Spot Ticker Metrics",
+  "description": "Fetch Binance 24-hour spot ticker data including last price, bid, ask, change, volume and trade count.",
+  "categories": [
+    "BUSINESS",
+    "AUTOMATION",
+    "OTHER"
+  ],
+  "store_url": "https://apify.com/benthepythondev/binance-market-data-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/binance-market-data-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/binance-market-data-scraper",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "title": "Actor Start"
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "price_usd": 0.002,
+      "title": "result"
+    }
+  ],
+  "stats": {
+    "total_runs": 133,
+    "total_users": 2
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~binance-market-data-scraper"
+}
